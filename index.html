@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Verification</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        body {
+            background-color: #fff9c4; /* Cozy Yellow */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Press Start 2P', cursive;
+            color: #5d4037; /* Dark brown for contrast */
+        }
+
+        .container {
+            background: #fff380; /* Brighter yellow for the card */
+            padding: 2rem;
+            border: 4px solid #5d4037;
+            box-shadow: 8px 8px 0px #5d4037;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        h1 { font-size: 1.2rem; margin-bottom: 1rem; }
+        p { font-size: 0.6rem; line-height: 1.5; margin-bottom: 2rem; }
+
+        input {
+            padding: 10px;
+            font-size: 1rem;
+            border: 4px solid #5d4037;
+            background: #fff;
+            width: 150px;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        button {
+            padding: 15px 30px;
+            background-color: #ffa000;
+            color: #5d4037;
+            border: 4px solid #5d4037;
+            cursor: pointer;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+        }
+
+        button:hover { background-color: #ffc107; }
+
+        .shake { animation: shake 0.5s; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="box">
+    <h1>Password Verification</h1>
+    <p>We require a code to get to the exclusive prerelease game.</p>
+    <input type="password" id="code" maxlength="4" placeholder="••••">
+    <br>
+    <button onclick="checkCode()">JOIN</button>
+</div>
+
+<script>
+    function checkCode() {
+        const code = document.getElementById('code').value;
+        const box = document.getElementById('box');
+        
+        if (code === "0910") {
+            window.location.href = "https://thekinetickid1-ux.github.io/Capybara-whereisthegame/";
+        } else {
+            box.classList.add('shake');
+            setTimeout(() => box.classList.remove('shake'), 500);
+            document.getElementById('code').value = "";
+        }
+    }
+</script>
+
+</body>
+</html>
